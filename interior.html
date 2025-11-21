@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interiors & AC Website</title>
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+<style>
+
+/* PREVENT PAGE OVERFLOW */
+html, body {
+  overflow-x: hidden !important;
+  scroll-behavior: smooth;
+}
+
+
+/* FIX NAVBAR TOGGLE ICON */
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,0,0,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* Transparent Navbar */
+.custom-navbar {
+  position: fixed;
+  top: 0;
+  left: 0; 
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 18px 0;
+  background: rgba(0, 0, 0, 0);
+  transition: 0.4s ease;
+  overflow: hidden;
+}
+
+.custom-navbar.scrolled {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.custom-navbar .navbar-brand,
+.custom-navbar .nav-link {
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.navbar-toggler {
+  background: #fff;
+  position: absolute;
+  right: 15px;
+  top: 10px;
+}
+
+
+
+     
+        .blog-card img {
+            width: 100%;
+            border-radius: 25px;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            background: #f6c025;
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .blog-card {
+            position: relative;
+        }
+
+        .blog-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .blog-desc {
+            color: #555;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .admin-text {
+            color: #f6c025;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .blog-card img {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .blog-card img {
+                height: 200px;
+            }
+        }
+  
+
+  /*  */
+  /* HERO SECTION */
+.interior-hero {
+    height: 60vh; /* changed to 50vh */
+    background: url("http://thewowstyle.com/wp-content/uploads/2015/01/home-design-interior-decorating-tips-for-a-more-gorgeous-home-interior-001-2400x1601.jpg") center/cover no-repeat;
+    position: relative;
+        animation: heroZoom 12s ease-in-out infinite;
+
+}
+/* Zoom Keyframes */
+@keyframes heroZoom {
+    0%   { background-size: 100%; }
+    50%  { background-size: 115%; }
+    100% { background-size: 100%; }
+}
+/* Overlay */
+.interior-hero-overlay {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+}
+
+/* Content Box */
+.interior-hero-content {
+    position: relative;
+    z-index: 2;
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+}
+
+/* Title */
+.interior-hero-title {
+    font-size: 42px;
+    font-weight: 700;
+}
+
+/* Subtitle */
+.interior-hero-subtitle {
+    font-size: 18px;
+    max-width: 600px;
+}
+
+
+
+/* Responsive */
+@media (max-width: 992px) {
+    .interior-hero-title { font-size: 32px; }
+}
+
+@media (max-width: 576px) {
+    .interior-hero-title { font-size: 26px; }
+    .interior-hero-subtitle { font-size: 14px; }
+}
+
+/*  */.interior-section {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    background: url("https://i.redd.it/sv2pkz4h35r11.jpg")
+                center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    /* ZOOM ANIMATION */
+    animation: zoomBg 12s ease-in-out infinite;
+}
+
+@keyframes zoomBg {
+    0%   { background-size: 100%; }
+    50%  { background-size: 110%; }
+    100% { background-size: 100%; }
+}
+
+.interior-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+}
+
+.interior-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    color: #fff;
+}
+
+.interior-heading {
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.interior-text {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #f1f1f1;
+}
+
+.interior-btn {
+    background: #f0ad00;
+    color: #000;
+    padding: 8px 25px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .interior-section { height: 50vh; }
+    .interior-heading { font-size: 32px; }
+    .interior-text { font-size: 16px; }
+}
+
+@media (max-width: 576px) {
+    .interior-section { height: 45vh; }
+    .interior-heading { font-size: 26px; }
+    .interior-text { font-size: 15px; }
+}
+
+/*  */
+  .carousel-container {
+        /* padding-left: 40px;
+        padding-right: 40px; */
+        padding: 40px;
+      }
+
+      /* CAROUSEL HEIGHT */
+      .carousel-item {
+        height: 90vh;
+        position: relative;
+        border-radius: 25px;
+        overflow: hidden;
+      }
+
+      /* BG IMAGE + ZOOM ANIMATION */
+      .carousel-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        animation: zoomInOut 12s ease-in-out infinite;
+        border-radius: 25px;
+      }
+
+      /* ZOOM EFFECT */
+      @keyframes zoomInOut {
+        0% {
+          background-size: 100%;
+        }
+        50% {
+          background-size: 115%;
+        }
+        100% {
+          background-size: 100%;
+        }
+      }
+
+      /* CENTER VIDEO PLAY BUTTON */
+      .carousel-center-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 5;
+      }
+
+      /* Animated Play Button */
+      .play-btn {
+        width: 85px;
+        height: 85px;
+        background: rgba(255, 255, 255, 0.75);
+        border-radius: 20px; /* Smooth rounded corners */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: 0.3s;
+
+        /* pulsing animation */
+        animation: pulseAnim 2s infinite ease-in-out;
+      }
+
+      .play-btn i {
+        font-size: 42px;
+        color: #000;
+      }
+
+      /* Hover Effect */
+      .play-btn:hover {
+        background: #f0ad00;
+      }
+
+      /* Pulse Animation */
+      @keyframes pulseAnim {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.12);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* RESPONSIVE FIXES */
+      @media (max-width: 768px) {
+        .carousel-item {
+          height: 60vh;
+        }
+        .play-btn {
+          width: 65px;
+          height: 65px;
+          border-radius: 15px;
+        }
+        .play-btn i {
+          font-size: 30px;
+        }
+        .carousel-container {
+         padding: 20px;
+        }
+      }
+
+      /*  */
+      /* CARD WRAPPER */
+.blog-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 25px;
+}
+
+/* IMAGE ZOOM ON HOVER */
+.blog-card img {
+    transition: transform 0.5s ease;
+}
+
+.blog-card:hover img {
+    transform: scale(1.1);
+}
+
+/* OVERLAY */
+.blog-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    opacity: 0;
+    transition: 0.4s ease;
+    border-radius: 25px;
+}
+
+/* SHOW OVERLAY ON HOVER */
+.blog-card:hover::after {
+    opacity: 1;
+}
+.nav-link:hover{
+    color: #f0ad00 !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 900,
+  once: true
+});
+</script>
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#" data-aos="zoom-in">
+<img src="logo.png" style="width:190px;height:50px"/>
+
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="interior.html">Interiors</a></li>
+        <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="Ac.html">AC Sales & Services</a></li>
+        <li class="nav-item" data-aos="zoom-in"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+<section class="interior-hero d-flex align-items-center">
+    <div class="interior-hero-overlay"></div>
+
+    <div class="container">
+        <div class="interior-hero-content">
+
+            <h1 class="interior-hero-title" style="color: #f6c025;"data-aos="fade-up"
+     data-aos-duration="3000">
+                Transform Your Space With<br>Modern Interior Design
+            </h1>
+
+            <p class="interior-hero-subtitle mt-3"data-aos="fade-up"
+     data-aos-duration="3000">
+                We create elegant, functional and beautifully designed interiors that reflect your lifestyle.
+            </p>
+
+           
+        </div>
+    </div>
+</section>
+
+
+
+
+    <section class="py-5">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- CARD 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="blog-card" data-aos="fade-up"
+     data-aos-duration="3000">
+                        <span class="category-badge">Interior Design</span>
+                        <img src="https://house-interior.net/wp-content/uploads/2017/01/Living-room-ideas-High-tech-living-room-living-room-interior-modern-living-room-19.jpg" alt="">
+                    </div>
+
+                    <div class="mt-3"  data-aos="zoom-in">
+                        <!-- <p>By <span class="admin-text">Admin</span></p> -->
+                        <h3 class="blog-title">Modern Living Room Concepts for Elegant Homes</h3>
+                        <p class="blog-desc">
+                            Explore contemporary interior ideas designed to enhance comfort, style, and functionality.
+                            Perfect for creating warm and inviting living spaces...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="blog-card" data-aos="fade-up"
+     data-aos-duration="3000">
+                        <span class="category-badge">Home Interiors</span>
+                        <img src="https://www.decorpot.com/images/blogimage473231346industrial-chic.jpg" alt="">
+                    </div>
+
+                    <div class="mt-3"  data-aos="zoom-in">
+                        <!-- <p>By <span class="admin-text">Admin</span></p> -->
+                        <h3 class="blog-title">Trending Modular Kitchen Designs for 2025</h3>
+                        <p class="blog-desc">
+                            From sleek cabinets to smart layouts, modular kitchens combine aesthetics with efficiency.
+                            Discover the latest trends to upgrade your home...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="blog-card" data-aos="fade-up"
+     data-aos-duration="3000">
+                        <span class="category-badge">Interior Ideas</span>
+                        <img src="http://www.idesignarch.com/wp-content/uploads/SmallStudioApartmentDesign-NY_2.jpg" alt="">
+                    </div>
+
+                    <div class="mt-3"  data-aos="zoom-in">
+                        <!-- <p>By <span class="admin-text">Admin</span></p> -->
+                        <h3 class="blog-title">Small Space Interior Ideas That Make a Big Impact</h3>
+                        <p class="blog-desc">
+                            Simple and creative interior solutions to maximize space while maintaining beauty and
+                            comfort. Ideal for apartments and compact homes...
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- CARD 4 (NEW) -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="blog-card"data-aos="fade-up"
+     data-aos-duration="3000">
+                        <span class="category-badge">Luxury Interiors</span>
+                        <img src="https://i.pinimg.com/originals/6b/5e/6f/6b5e6f8728761dc5dbdf8812a08bec88.jpg" alt="">
+                    </div>
+
+                    <div class="mt-3"  data-aos="zoom-in">
+                        <!-- <p>By <span class="admin-text">Admin</span></p> -->
+                        <h3 class="blog-title">Luxury Bedroom Designs for a Premium Look</h3>
+                        <p class="blog-desc">
+                            Discover cozy and high-end bedroom interior ideas with warm lighting, premium textures,
+                            and elegant color palettes...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 5 (NEW) -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="blog-card" data-aos="fade-up"
+     data-aos-duration="3000">
+                        <span class="category-badge">Office Interiors</span>
+                        <img src="https://traart.com/wp-content/uploads/office-interior-design-hsl.jpg" alt="">
+                    </div>
+
+                    <div class="mt-3" data-aos="zoom-in">
+                        <!-- <p>By <span class="admin-text">Admin</span></p> -->
+                        <h3 class="blog-title">Modern Office Interiors to Boost Productivity</h3>
+                        <p class="blog-desc">
+                            Ergonomic furniture, minimalistic layouts, and smart lighting can transform any office
+                            space into a productive environment...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CARD 6 (NEW) -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="blog-card"data-aos="fade-up"
+     data-aos-duration="3000">
+                        <span class="category-badge">Decor & Styling</span>
+                        <img src="https://1.bp.blogspot.com/-bA8VQA0Ytgw/UMd390JmHDI/AAAAAAAAbwI/YNSuLecpty8/s1600/Luxury+homes++interior+decoration+living+room+designs+ideas.+(2).jpg" alt="">
+                    </div>
+
+                    <div class="mt-3"  data-aos="zoom-in">
+                        <!-- <p>By <span class="admin-text">Admin</span></p> -->
+                        <h3 class="blog-title">Interior Decoration Tips for a Beautiful Home</h3>
+                        <p class="blog-desc">
+                            Add personality to your home with curated décor pieces, wall art, indoor plants, and warm
+                            ambient lighting...
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+<section class="interior-section" data-aos="fade-up"
+     data-aos-duration="3000">
+    <div class="interior-overlay"></div>
+
+    <div class="container text-center interior-content">
+        <h2 class="interior-heading"  data-aos="zoom-in">We Design Spaces That Inspire</h2>
+        <p class="interior-text"  data-aos="zoom-in">
+            From modern homes to elegant workspaces, we create interiors that blend style, comfort, and functionality.  
+            Your dream space begins here.
+        </p>
+
+        <a href="#" class="btn interior-btn mt-3"  data-aos="zoom-in">View Our Work</a>
+    </div>
+</section>
+
+  <div class="carousel-container" data-aos="fade-up"
+     data-aos-duration="3000">
+      <section
+        id="interiorCarousel"
+        class="carousel slide"
+        data-bs-ride="carousel"
+        data-bs-interval="2000"
+      >
+        <div class="carousel-inner">
+          <!-- SLIDE 1 -->
+          <div class="carousel-item active">
+            <div
+              class="carousel-bg"
+              style="
+                background-image: url('https://i.redd.it/sv2pkz4h35r11.jpg');
+              "
+            ></div>
+
+            <!-- CENTER VIDEO BUTTON -->
+            <div class="carousel-center-btn">
+              <a href="#" class="play-btn">
+                <i class="bi bi-play-fill"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- SLIDE 2 -->
+          <div class="carousel-item">
+            <div
+              class="carousel-bg"
+              style="
+                background-image: url('https://i.pinimg.com/originals/80/76/7d/80767dc048eefc4b2ca9e9934123d89a.jpg');
+              "
+            ></div>
+
+            <div class="carousel-center-btn">
+              <a href="#" class="play-btn">
+                <i class="bi bi-play-fill"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- SLIDE 3 -->
+          <div class="carousel-item">
+            <div
+              class="carousel-bg"
+              style="
+                background-image: url('https://c4.wallpaperflare.com/wallpaper/893/611/579/luxurious-interior-living-room-set-wallpaper-preview.jpg');
+              "
+            ></div>
+
+            <div class="carousel-center-btn">
+              <a href="#" class="play-btn">
+                <i class="bi bi-play-fill"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+<footer style="background:#111; color:#ccc; padding:50px 0;">
+  <div class="container">
+
+    <div class="row">
+
+      <!-- Logo & About -->
+      <div class="col-md-4 mb-4">
+        <h3 style="color:#f6c025; font-weight:700;"data-aos="zoom-in">Pranesh Enterprises</h3>
+        <p style="line-height:1.7;" data-aos="zoom-in">
+  At Pranesh Enterprises, we provide stunning interior designs that blend style, comfort, and functionality for homes and offices.  
+  Alongside interiors, we offer trusted AC solutions — sales, installation, repair, and maintenance of split, window, and inverter models.  
+  With over 10 years of experience, our team delivers high-quality, seamless services tailored to your needs.
+</p>
+
+
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2 mb-4">
+        <h5 style="color:#fff; margin-bottom:20px;" data-aos="zoom-in">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li data-aos="zoom-in"><a href="index.html" style="color:#ccc; text-decoration:none;">Home</a></li>
+          <!-- <li data-aos="zoom-in"><a href="" style="color:#ccc; text-decoration:none;">Projects</a></li> -->
+          <li data-aos="zoom-in"><a href="interior.html" style="color:#ccc; text-decoration:none;">Interiors</a></li>
+          <li data-aos="zoom-in"><a href="Ac.html" style="color:#ccc; text-decoration:none;">AC Services</a></li>
+          <li data-aos="zoom-in"><a href="contact.html" style="color:#ccc; text-decoration:none;">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="col-md-3 mb-4">
+        <h5 style="color:#fff; margin-bottom:20px;" data-aos="zoom-in">Our Services</h5>
+        <ul class="list-unstyled">
+          <li data-aos="zoom-in"><a href="interior.html" style="color:#ccc; text-decoration:none;">Interior Designing</a></li>
+          <li data-aos="zoom-in"><a href="interior.html" style="color:#ccc; text-decoration:none;">Residential Interiors</a></li>
+          <li data-aos="zoom-in"><a href="Ac.html" style="color:#ccc; text-decoration:none;">AC Installation</a></li>
+          <li data-aos="zoom-in"><a href="Ac.html" style="color:#ccc; text-decoration:none;">AC Sales</a></li>
+          <li data-aos="zoom-in"><a href="Ac.html" style="color:#ccc; text-decoration:none;">AC Service & Repair</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3 mb-4">
+        <h5 style="color:#fff; margin-bottom:20px;" data-aos="zoom-in">Contact Us</h5>
+
+        <p data-aos="zoom-in"><i class="bi bi-geo-alt-fill" style="color:#f6c025; margin-right:8px;"></i> Chennai Tamilnadu</p>
+        <p data-aos="zoom-in"><i class="bi bi-telephone-fill" style="color:#f6c025; margin-right:8px;"></i>  96000 25121</p>
+        <p data-aos="zoom-in"><i class="bi bi-envelope-fill" style="color:#f6c025; margin-right:8px;"></i> praneshenterprises@gmail.com</p>
+
+        <div class="mt-3">
+          <a href="#" style="color:#f6c025; font-size:22px; margin-right:10px;" data-aos="zoom-in">
+            <i class="bi bi-facebook" data-aos="zoom-in"></i>
+          </a>
+          <a href="#" style="color:#f6c025; font-size:22px; margin-right:10px;" data-aos="zoom-in">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="#" style="color:#f6c025; font-size:22px;" data-aos="zoom-in">
+            <i class="bi bi-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr style="border-color:#333; margin:30px 0;">
+
+    <p class="text-center" style="color:#888; margin:0;">
+      © 2025 Optimista. All Rights Reserved.
+    </p>
+
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  window.addEventListener("scroll", function () {
+    let navbar = document.querySelector(".custom-navbar");
+    navbar.classList.toggle("scrolled", window.scrollY > 20);
+  });
+</script>
+
+</body>
+</html>
